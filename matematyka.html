@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математика — Довідник</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0F1117;--bg2:#161B27;--bg3:#1E2535;--bg4:#252D3F;
+  --border:#2A3348;--border2:#354060;
+  --text:#E8EDF5;--text2:#8B95A8;--text3:#5A6478;
+  --accent:#6C8EF5;--accent2:#8B5CF6;--accent-glow:rgba(108,142,245,.15);
+  --gold:#F5C842;--gold-dim:#3A3010;
+  --teal:#34D399;--teal-dim:#0D3327;
+  --coral:#F87171;--coral-dim:#3B1515;
+  --violet:#A78BFA;--violet-dim:#2D1F4A;
+  --font:'Manrope',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* TOP BAR */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;box-shadow:0 0 20px rgba(108,142,245,.3)}
+.logo-name{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.3px}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:-1px}
+.nav-wrap{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:12px;border:1px solid var(--border)}
+.nav-btn{padding:6px 16px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500;color:var(--text2);transition:all .2s;display:flex;align-items:center;gap:6px}
+.nav-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn:hover{color:var(--text);background:var(--bg4)}
+.nav-btn.active{background:var(--accent);color:#fff;box-shadow:0 0 16px rgba(108,142,245,.35)}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 58px)}
+
+/* SIDEBAR */
+.sidebar{width:218px;min-width:218px;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;padding:12px 0;display:none}
+.sb-group{padding:16px 14px 6px;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.1em;text-transform:uppercase}
+.sb-item{padding:9px 12px 9px 16px;font-size:13px;color:var(--text2);cursor:pointer;border-left:2px solid transparent;transition:all .15s;display:flex;align-items:center;gap:8px;line-height:1.3}
+.sb-item svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6;flex-shrink:0}
+.sb-item:hover{background:var(--bg3);color:var(--text);border-left-color:var(--border2)}
+.sb-item.active{background:rgba(108,142,245,.12);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.sb-item.active svg{opacity:1}
+
+/* CONTENT */
+.content{flex:1;padding:2rem;overflow-y:auto;max-width:900px}
+
+/* HOME */
+.home-hero{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.75rem 2rem;margin-bottom:1.75rem;position:relative;overflow:hidden}
+.home-hero::before{content:'∑';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:80px;font-weight:700;color:var(--accent);opacity:.07;pointer-events:none}
+.home-hero-title{font-size:24px;font-weight:600;color:var(--text);margin-bottom:.5rem;letter-spacing:-.4px}
+.home-hero-desc{font-size:14px;color:var(--text2);line-height:1.6}
+.slabel{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.25rem 0 .75rem;display:flex;align-items:center;gap:10px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.hcard{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1rem 1.125rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.hcard:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hcard-stripe{height:3px;border-radius:14px 14px 0 0;position:absolute;top:0;left:0;right:0}
+.hcard-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:.625rem;font-size:18px}
+.hcard-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.hcard-sub{font-size:11px;color:var(--text3)}
+
+/* TOPIC */
+.topic-crumb{font-size:12px;color:var(--text3);margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.topic-crumb svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.topic-title{font-size:22px;font-weight:600;color:var(--text);margin-bottom:.5rem;letter-spacing:-.3px}
+.topic-desc{font-size:13px;color:var(--text2);line-height:1.6;padding-bottom:1.25rem;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+.sec-title{font-size:13px;font-weight:600;color:var(--text);margin:1.375rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:3px;height:13px;background:var(--accent);border-radius:2px;flex-shrink:0}
+
+/* FORMULA BLOCKS */
+.fblock{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.875rem 1.125rem;margin-bottom:.625rem;display:flex;gap:.875rem}
+.fbar{width:3px;min-width:3px;border-radius:2px;align-self:stretch}
+.fbar.accent{background:var(--accent)}
+.fbar.gold{background:var(--gold)}
+.fbar.teal{background:var(--teal)}
+.fbar.coral{background:var(--coral)}
+.fbar.violet{background:var(--violet)}
+.fbody{flex:1;min-width:0}
+.flabel{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.fmath{font-size:14.5px;color:var(--text);font-family:var(--mono);line-height:1.7;white-space:pre-wrap}
+.fhint{font-size:12px;color:var(--text2);margin-top:.4rem;line-height:1.55}
+
+/* INFO CARDS */
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.625rem;margin-bottom:.875rem}
+.icard{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.75rem .875rem}
+.icard-t{font-size:12px;font-weight:600;color:var(--text);margin-bottom:.3rem}
+.icard-b{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* NOTE */
+.note{border-radius:0 10px 10px 0;border-left:3px solid var(--accent);padding:.75rem 1rem;margin-bottom:.75rem;background:var(--accent-glow)}
+.note p{font-size:13px;color:#A5B8FF;line-height:1.55}
+.note.gold{border-left-color:var(--gold);background:rgba(245,200,66,.08)}
+.note.gold p{color:#EFC84A}
+.note.teal{border-left-color:var(--teal);background:rgba(52,211,153,.08)}
+.note.teal p{color:#5DE0AD}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:1rem;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.tbl th{background:var(--bg3);padding:9px 11px;text-align:left;font-weight:600;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em}
+.tbl td{padding:8px 11px;border-bottom:1px solid var(--border);color:var(--text)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg3)}
+
+/* GEO FIGURE */
+.geo{display:flex;justify-content:center;margin:.75rem 0 1rem;background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1rem}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-badge">∑</div>
+    <div>
+      <div class="logo-name">Математика</div>
+      <div class="logo-sub">Алгебра · Геометрія · Тригонометрія</div>
+    </div>
+  </div>
+  <div class="nav-wrap">
+    <button class="nav-btn active" onclick="nav('home',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Головна
+    </button>
+    <button class="nav-btn" onclick="nav('algebra',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 3h18M3 12h18M3 21h18"/></svg>
+      Алгебра
+    </button>
+    <button class="nav-btn" onclick="nav('geometry',this)">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 22 20 2 20"/></svg>
+      Геометрія
+    </button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <div id="sb-algebra">
+      <div class="sb-group">Функції</div>
+      <div class="sb-item" onclick="show('functions',this)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Функції та властивості</div>
+      <div class="sb-item" onclick="show('power-func',this)"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>Степенева функція</div>
+      <div class="sb-item" onclick="show('exp-func',this)"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>Показникова функція</div>
+      <div class="sb-item" onclick="show('log-func',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Логарифмічна функція</div>
+      <div class="sb-group">Тригонометрія</div>
+      <div class="sb-item" onclick="show('trig',this)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/></svg>Тригонометрія</div>
+      <div class="sb-item" onclick="show('trig-eq',this)"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="8" x2="19" y2="8"/><line x1="5" y1="16" x2="19" y2="16"/></svg>Тригонометричні рівняння</div>
+      <div class="sb-group">Рівняння</div>
+      <div class="sb-item" onclick="show('equations',this)"><svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>Рівняння та нерівності</div>
+      <div class="sb-item" onclick="show('roots',this)"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 8 4-12 4 8 4-4"/></svg>Корені та степені</div>
+    </div>
+    <div id="sb-geometry" style="display:none">
+      <div class="sb-group">Стереометрія</div>
+      <div class="sb-item" onclick="show('axioms',this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Аксіоми стереометрії</div>
+      <div class="sb-item" onclick="show('lines3d',this)"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="18"/></svg>Прямі та площини</div>
+      <div class="sb-item" onclick="show('distances3d',this)"><svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>Відстані у просторі</div>
+      <div class="sb-item" onclick="show('angles3d',this)"><svg viewBox="0 0 24 24"><path d="M3 20h18L12 4l-9 16z"/></svg>Кути у просторі</div>
+      <div class="sb-item" onclick="show('coords3d',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Координати у просторі</div>
+      <div class="sb-item" onclick="show('vectors3d',this)"><svg viewBox="0 0 24 24"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="13 5 19 5 19 11"/></svg>Вектори</div>
+      <div class="sb-group">Многогранники</div>
+      <div class="sb-item" onclick="show('prism',this)"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M7 8V5a1 1 0 011-1h8a1 1 0 011 1v3"/></svg>Призма</div>
+      <div class="sb-item" onclick="show('pyramid',this)"><svg viewBox="0 0 24 24"><polygon points="12 2 22 20 2 20"/></svg>Піраміда</div>
+      <div class="sb-item" onclick="show('parallelepiped',this)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="1"/><path d="M7 7V4a1 1 0 011-1h13a1 1 0 011 1v13a1 1 0 01-1 1h-3"/></svg>Паралелепіпед</div>
+      <div class="sb-group">Тіла обертання</div>
+      <div class="sb-item" onclick="show('cylinder',this)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Циліндр</div>
+      <div class="sb-item" onclick="show('cone',this)"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="3" y2="21"/><line x1="12" y1="3" x2="21" y2="21"/><line x1="3" y1="21" x2="21" y2="21"/></svg>Конус</div>
+      <div class="sb-item" onclick="show('sphere',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>Куля та сфера</div>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+    <div id="pg-home">
+      <div class="home-hero">
+        <div class="home-hero-title">Довідник з математики</div>
+        <div class="home-hero-desc">Всі теми шкільного курсу — формули, пояснення, малюнки. Обери розділ нижче або натисни кнопку у меню.</div>
+      </div>
+      <div class="slabel">Алгебра</div>
+      <div class="home-grid">
+        <div class="hcard" onclick="nav2('algebra');show('functions')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#6C8EF5,#8B5CF6)"></div><div class="hcard-icon" style="background:rgba(108,142,245,.15);color:#6C8EF5">∫</div><div class="hcard-title">Функції</div><div class="hcard-sub">Властивості, графіки</div></div>
+        <div class="hcard" onclick="nav2('algebra');show('trig')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#F5C842,#EF9F27)"></div><div class="hcard-icon" style="background:rgba(245,200,66,.12);color:#F5C842">π</div><div class="hcard-title">Тригонометрія</div><div class="hcard-sub">Функції, формули</div></div>
+        <div class="hcard" onclick="nav2('algebra');show('log-func')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#34D399,#1D9E75)"></div><div class="hcard-icon" style="background:rgba(52,211,153,.12);color:#34D399">ln</div><div class="hcard-title">Логарифми</div><div class="hcard-sub">Властивості, рівняння</div></div>
+        <div class="hcard" onclick="nav2('algebra');show('exp-func')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#F87171,#DC2626)"></div><div class="hcard-icon" style="background:rgba(248,113,113,.12);color:#F87171">eˣ</div><div class="hcard-title">Показникова</div><div class="hcard-sub">Графік, рівняння</div></div>
+        <div class="hcard" onclick="nav2('algebra');show('equations')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div><div class="hcard-icon" style="background:rgba(167,139,250,.12);color:#A78BFA">=</div><div class="hcard-title">Рівняння</div><div class="hcard-sub">Алгебра, ірраціональні</div></div>
+        <div class="hcard" onclick="nav2('algebra');show('roots')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#6C8EF5,#34D399)"></div><div class="hcard-icon" style="background:rgba(108,142,245,.12);color:#6C8EF5">√</div><div class="hcard-title">Корені та степені</div><div class="hcard-sub">Властивості</div></div>
+      </div>
+      <div class="slabel">Геометрія</div>
+      <div class="home-grid">
+        <div class="hcard" onclick="nav2('geometry');show('prism')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#6C8EF5,#8B5CF6)"></div><div class="hcard-icon" style="background:rgba(108,142,245,.15);color:#6C8EF5">▱</div><div class="hcard-title">Призма</div><div class="hcard-sub">Площі, об'єм</div></div>
+        <div class="hcard" onclick="nav2('geometry');show('pyramid')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#F5C842,#EF9F27)"></div><div class="hcard-icon" style="background:rgba(245,200,66,.12);color:#F5C842">△</div><div class="hcard-title">Піраміда</div><div class="hcard-sub">Правильна піраміда</div></div>
+        <div class="hcard" onclick="nav2('geometry');show('cylinder')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#34D399,#1D9E75)"></div><div class="hcard-icon" style="background:rgba(52,211,153,.12);color:#34D399">⬭</div><div class="hcard-title">Циліндр</div><div class="hcard-sub">Формули, перерізи</div></div>
+        <div class="hcard" onclick="nav2('geometry');show('cone')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#F87171,#DC2626)"></div><div class="hcard-icon" style="background:rgba(248,113,113,.12);color:#F87171">▽</div><div class="hcard-title">Конус</div><div class="hcard-sub">Формули, апофема</div></div>
+        <div class="hcard" onclick="nav2('geometry');show('sphere')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div><div class="hcard-icon" style="background:rgba(167,139,250,.12);color:#A78BFA">○</div><div class="hcard-title">Куля та сфера</div><div class="hcard-sub">Об'єм, поверхня</div></div>
+        <div class="hcard" onclick="nav2('geometry');show('vectors3d')"><div class="hcard-stripe" style="background:linear-gradient(90deg,#6C8EF5,#34D399)"></div><div class="hcard-icon" style="background:rgba(108,142,245,.12);color:#6C8EF5">→</div><div class="hcard-title">Вектори</div><div class="hcard-sub">Координати, добуток</div></div>
+      </div>
+    </div>
+    <div id="pg-topic" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const T={
+functions:`<div class="topic-crumb"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Алгебра</div>
+<div class="topic-title">Функції та їх властивості</div>
+<div class="topic-desc">Функція — відповідність між множинами, де кожному елементу першої відповідає єдиний елемент другої. Запис: <span style="font-family:'JetBrains Mono',monospace">y = f(x)</span>.</div>
+<div class="sec-title">Основні поняття</div>
+<div class="icards"><div class="icard"><div class="icard-t">Область визначення D(f)</div><div class="icard-b">Всі допустимі значення x, при яких функція існує.</div></div><div class="icard"><div class="icard-t">Область значень E(f)</div><div class="icard-b">Всі значення, які приймає функція y = f(x).</div></div><div class="icard"><div class="icard-t">Нулі функції</div><div class="icard-b">Значення x, при яких f(x) = 0.</div></div></div>
+<div class="sec-title">Властивості</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Парна функція</div><div class="fmath">f(−x) = f(x)</div><div class="fhint">Графік симетричний відносно осі Oy. Приклади: y = x², y = cos x.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Непарна функція</div><div class="fmath">f(−x) = −f(x)</div><div class="fhint">Симетрія відносно початку координат. Приклади: y = x³, y = sin x.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Зростаюча функція</div><div class="fmath">x₁ &lt; x₂  ⟹  f(x₁) &lt; f(x₂)</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Спадна функція</div><div class="fmath">x₁ &lt; x₂  ⟹  f(x₁) &gt; f(x₂)</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Періодична функція</div><div class="fmath">f(x + T) = f(x)</div><div class="fhint">T — найменший позитивний період. Для sin x і cos x: T = 2π.</div></div></div>
+<div class="sec-title">Перетворення графіків</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Зсув по вертикалі</div><div class="fmath">y = f(x) + b</div><div class="fhint">b > 0 — зсув вгору, b &lt; 0 — зсув вниз.</div></div></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Зсув по горизонталі</div><div class="fmath">y = f(x − a)</div><div class="fhint">a > 0 — зсув вправо, a &lt; 0 — зсув вліво.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Відображення відносно осей</div><div class="fmath">y = −f(x)  або  y = f(−x)</div><div class="fhint">Перше — симетрія відносно Ox, друге — відносно Oy.</div></div></div>`,
+
+trig:`<div class="topic-crumb">Алгебра · Тригонометрія</div>
+<div class="topic-title">Тригонометрія</div>
+<div class="topic-desc">Тригонометричні функції описують зв'язок між кутами і сторонами трикутника. Визначаються на одиничному колі.</div>
+<div class="geo"><svg viewBox="0 0 250 250" width="220" height="220" xmlns="http://www.w3.org/2000/svg"><circle cx="125" cy="125" r="95" fill="rgba(108,142,245,.08)" stroke="#6C8EF5" stroke-width="1.5"/><line x1="20" y1="125" x2="230" y2="125" stroke="#354060" stroke-width="1"/><line x1="125" y1="20" x2="125" y2="230" stroke="#354060" stroke-width="1"/><line x1="125" y1="125" x2="196" y2="55" stroke="#6C8EF5" stroke-width="2"/><circle cx="196" cy="55" r="5" fill="#6C8EF5"/><line x1="196" y1="55" x2="196" y2="125" stroke="#F87171" stroke-width="2" stroke-dasharray="5,3"/><line x1="125" y1="125" x2="196" y2="125" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3"/><text x="200" y="97" font-size="13" fill="#F87171" font-family="'JetBrains Mono',monospace">sin α</text><text x="140" y="142" font-size="13" fill="#34D399" font-family="'JetBrains Mono',monospace">cos α</text><text x="133" y="121" font-size="13" fill="#6C8EF5">α</text><text x="200" y="53" font-size="13" fill="#8B95A8">M(cos α; sin α)</text><text x="118" y="123" font-size="11" fill="#5A6478">O</text></svg></div>
+<div class="sec-title">Основна тотожність</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Основна тригонометрична тотожність</div><div class="fmath">sin²α + cos²α = 1</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Тангенс і котангенс</div><div class="fmath">tg α = sin α / cos α
+ctg α = cos α / sin α
+tg α · ctg α = 1</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Похідні від основної</div><div class="fmath">1 + tg²α = 1/cos²α
+1 + ctg²α = 1/sin²α</div></div></div>
+<div class="sec-title">Таблиця значень</div>
+<table class="tbl"><thead><tr><th>Кут</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th></tr></thead><tbody><tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td></tr><tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td></tr><tr><td><b>tg</b></td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>—</td><td>0</td></tr></tbody></table>
+<div class="sec-title">Формули зведення</div>
+<div class="note"><p>При додаванні π/2 або 3π/2 — функція змінюється: sin↔cos, tg↔ctg. При π або 2π — зберігається. Знак визначається чвертю.</p></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Основні формули зведення</div><div class="fmath">sin(π−α) = sin α
+cos(π−α) = −cos α
+sin(π/2−α) = cos α
+cos(π/2−α) = sin α</div></div></div>
+<div class="sec-title">Формули додавання та подвійного кута</div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Сума та різниця кутів</div><div class="fmath">sin(α±β) = sinα·cosβ ± cosα·sinβ
+cos(α±β) = cosα·cosβ ∓ sinα·sinβ</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Подвійний кут</div><div class="fmath">sin 2α = 2 sin α cos α
+cos 2α = cos²α − sin²α = 1 − 2sin²α</div></div></div>`,
+
+'trig-eq':`<div class="topic-crumb">Алгебра · Тригонометрія</div>
+<div class="topic-title">Тригонометричні рівняння</div>
+<div class="topic-desc">Рівняння, що містять тригонометричні функції від невідомого аргументу.</div>
+<div class="sec-title">Найпростіші рівняння</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">sin x = a, |a| ≤ 1</div><div class="fmath">x = (−1)ⁿ arcsin a + πn,  n ∈ ℤ</div><div class="fhint">sin x = 0 → x = πn;  sin x = 1 → x = π/2 + 2πn</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">cos x = a, |a| ≤ 1</div><div class="fmath">x = ± arccos a + 2πn,  n ∈ ℤ</div><div class="fhint">cos x = 0 → x = π/2 + πn;  cos x = 1 → x = 2πn</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">tg x = a</div><div class="fmath">x = arctg a + πn,  n ∈ ℤ</div></div></div>
+<div class="sec-title">Радіанне вимірювання</div>
+<table class="tbl"><thead><tr><th>Градуси</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>360°</th></tr></thead><tbody><tr><td>Радіани</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>2π</td></tr></tbody></table>
+<div class="note gold"><p>Формула переводу: α (рад) = α° · π / 180°</p></div>`,
+
+'power-func':`<div class="topic-crumb">Алгебра</div>
+<div class="topic-title">Степенева функція</div>
+<div class="topic-desc">Функція вигляду y = xⁿ, де n — раціональний показник.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Визначення</div><div class="fmath">y = xⁿ,  n ∈ ℝ</div></div></div>
+<div class="sec-title">Корінь n-го степеня</div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Визначення</div><div class="fmath">ⁿ√a = b  ⟺  bⁿ = a</div><div class="fhint">При парному n: a ≥ 0, b ≥ 0. При непарному n: будь-які числа.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Властивості коренів</div><div class="fmath">ⁿ√(a·b) = ⁿ√a · ⁿ√b
+ⁿ√(a/b) = ⁿ√a / ⁿ√b
+ⁿ√(aᵐ) = (ⁿ√a)ᵐ
+ᵐ√(ⁿ√a) = ᵐⁿ√a</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Степінь з раціональним показником</div><div class="fmath">a^(m/n) = ⁿ√(aᵐ) = (ⁿ√a)ᵐ</div><div class="fhint">a > 0, n ∈ ℕ, m ∈ ℤ</div></div></div>`,
+
+'exp-func':`<div class="topic-crumb">Алгебра</div>
+<div class="topic-title">Показникова функція</div>
+<div class="topic-desc">Функція вигляду y = aˣ, де a > 0, a ≠ 1. При a > 1 — зростає, при 0 &lt; a &lt; 1 — спадає.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Визначення</div><div class="fmath">y = aˣ,  a > 0, a ≠ 1,  D = ℝ,  E = (0;+∞)</div></div></div>
+<div class="geo"><svg viewBox="0 0 260 180" width="240" height="165" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="158" x2="240" y2="158" stroke="#354060" stroke-width="1"/><line x1="130" y1="10" x2="130" y2="165" stroke="#354060" stroke-width="1"/><text x="234" y="155" font-size="11" fill="#5A6478">x</text><text x="133" y="14" font-size="11" fill="#5A6478">y</text><polyline points="40,153 70,146 100,133 130,108 160,68 190,33 215,15" fill="none" stroke="#6C8EF5" stroke-width="2"/><polyline points="40,15 65,33 95,68 130,108 160,133 190,146 220,153" fill="none" stroke="#34D399" stroke-width="2"/><circle cx="130" cy="108" r="4" fill="#8B95A8"/><text x="134" y="105" font-size="11" fill="#8B95A8">(0;1)</text><rect x="178" y="22" width="44" height="17" rx="5" fill="rgba(108,142,245,.2)"/><text x="181" y="33" font-size="10" fill="#6C8EF5" font-family="'JetBrains Mono',monospace">a &gt; 1</text><rect x="178" y="142" width="52" height="17" rx="5" fill="rgba(52,211,153,.15)"/><text x="181" y="153" font-size="10" fill="#34D399" font-family="'JetBrains Mono',monospace">0 &lt; a &lt; 1</text></svg></div>
+<div class="sec-title">Показникові рівняння та нерівності</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Основний метод</div><div class="fmath">aˣ = aⁿ  ⟹  x = n</div><div class="fhint">Зводимо до однієї основи і прирівнюємо показники.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Нерівність при a > 1</div><div class="fmath">aˣ &gt; aⁿ  ⟺  x &gt; n</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Нерівність при 0 &lt; a &lt; 1</div><div class="fmath">aˣ &gt; aⁿ  ⟺  x &lt; n</div><div class="fhint">При основі менше 1 знак нерівності змінюється!</div></div></div>`,
+
+'log-func':`<div class="topic-crumb">Алгебра</div>
+<div class="topic-title">Логарифмічна функція</div>
+<div class="topic-desc">Логарифм — показник степеня, до якого треба піднести основу, щоб отримати дане число.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Означення</div><div class="fmath">log_a b = c  ⟺  aᶜ = b</div><div class="fhint">a > 0, a ≠ 1, b > 0</div></div></div>
+<div class="sec-title">Властивості логарифмів</div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Основні властивості</div><div class="fmath">log_a(x·y) = log_a x + log_a y
+log_a(x/y) = log_a x − log_a y
+log_a(xⁿ) = n · log_a x
+log_a a = 1,   log_a 1 = 0</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Формула переходу до іншої основи</div><div class="fmath">log_a b = log_c b / log_c a</div></div></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Натуральний і десятковий</div><div class="fmath">lg x = log₁₀ x
+ln x = logₑ x,  e ≈ 2.718</div></div></div>
+<div class="sec-title">Рівняння та нерівності</div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Основний метод</div><div class="fmath">log_a f(x) = log_a g(x)  ⟹  f(x) = g(x)</div><div class="fhint">ОДЗ: f(x) > 0 і g(x) > 0</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Нерівність при a > 1</div><div class="fmath">log_a f(x) &gt; log_a g(x)  ⟺  f(x) &gt; g(x)</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Нерівність при 0 &lt; a &lt; 1</div><div class="fmath">log_a f(x) &gt; log_a g(x)  ⟺  f(x) &lt; g(x)</div><div class="fhint">При основі менше 1 знак нерівності змінюється!</div></div></div>`,
+
+equations:`<div class="topic-crumb">Алгебра</div>
+<div class="topic-title">Рівняння та нерівності</div>
+<div class="topic-desc">Алгебраїчні, ірраціональні рівняння та методи їх розв'язання.</div>
+<div class="sec-title">Квадратне рівняння</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Загальний вигляд та дискримінант</div><div class="fmath">ax² + bx + c = 0
+D = b² − 4ac
+x = (−b ± √D) / 2a</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Формула Вієта</div><div class="fmath">x₁ + x₂ = −b/a
+x₁ · x₂ = c/a</div></div></div>
+<div class="sec-title">Ірраціональні рівняння</div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Метод піднесення до степеня</div><div class="fmath">√f(x) = g(x)  ⟺  { f(x) = g²(x);  g(x) ≥ 0 }</div><div class="fhint">Обов'язково перевіряємо корені у вихідному рівнянні!</div></div></div>
+<div class="note"><p>Увага: при зведенні в парний степінь можуть з'явитися сторонні корені. Завжди виконуй перевірку!</p></div>`,
+
+roots:`<div class="topic-crumb">Алгебра</div>
+<div class="topic-title">Корені та степені</div>
+<div class="topic-desc">Дійсні числа, степені з раціональними показниками та їх властивості.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Властивості степенів</div><div class="fmath">aᵐ · aⁿ = aᵐ⁺ⁿ
+aᵐ / aⁿ = aᵐ⁻ⁿ
+(aᵐ)ⁿ = aᵐⁿ
+(a·b)ⁿ = aⁿ · bⁿ</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Від'ємний та нульовий показник</div><div class="fmath">a⁰ = 1  (a ≠ 0)
+a⁻ⁿ = 1/aⁿ</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Відсотки та пропорції</div><div class="fmath">p% від a = a · p/100
+a/b = c/d  ⟹  a·d = b·c</div></div></div>`,
+
+axioms:`<div class="topic-crumb">Геометрія · Стереометрія</div>
+<div class="topic-title">Аксіоми стереометрії</div>
+<div class="topic-desc">Основні твердження, що не потребують доведення — фундамент просторової геометрії.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Аксіома 1</div><div class="fmath">Через будь-які три точки, що не лежать на одній прямій, проходить єдина площина.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Аксіома 2</div><div class="fmath">Якщо дві точки прямої лежать у площині — вся пряма лежить у цій площині.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Аксіома 3</div><div class="fmath">Якщо дві площини мають спільну точку — вони мають спільну пряму.</div></div></div>
+<div class="sec-title">Наслідки</div>
+<div class="icards"><div class="icard"><div class="icard-t">Наслідок 1</div><div class="icard-b">Через пряму і точку поза нею проходить єдина площина.</div></div><div class="icard"><div class="icard-t">Наслідок 2</div><div class="icard-b">Через дві прямі, що перетинаються, — єдина площина.</div></div><div class="icard"><div class="icard-t">Наслідок 3</div><div class="icard-b">Через дві паралельні прямі проходить єдина площина.</div></div></div>`,
+
+lines3d:`<div class="topic-crumb">Геометрія · Стереометрія</div>
+<div class="topic-title">Прямі та площини у просторі</div>
+<div class="topic-desc">Взаємне розміщення прямих, паралельність прямої і площини.</div>
+<div class="sec-title">Взаємне розміщення двох прямих</div>
+<div class="icards"><div class="icard"><div class="icard-t">Паралельні</div><div class="icard-b">Лежать в одній площині, не перетинаються. a ∥ b.</div></div><div class="icard"><div class="icard-t">Такі, що перетинаються</div><div class="icard-b">Мають одну спільну точку, лежать в одній площині.</div></div><div class="icard"><div class="icard-t">Мимобіжні</div><div class="icard-b">Не лежать в одній площині. Не перетинаються і не паралельні.</div></div></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Ознака паралельності прямої і площини</div><div class="fmath">Якщо пряма паралельна якійсь прямій у площині — вона паралельна площині.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Ознака паралельності двох площин</div><div class="fmath">Якщо дві прямі, що перетинаються в одній площині, паралельні двом прямим іншої — площини паралельні.</div></div></div>`,
+
+distances3d:`<div class="topic-crumb">Геометрія · Стереометрія</div>
+<div class="topic-title">Відстані у просторі</div>
+<div class="topic-desc">Відстань між точками, теорема про три перпендикуляри.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Відстань між двома точками</div><div class="fmath">|A₁A₂| = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Середина відрізка</div><div class="fmath">M = ((x₁+x₂)/2 ; (y₁+y₂)/2 ; (z₁+z₂)/2)</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Перпендикуляр та похила</div><div class="fmath">h² + d² = l²</div><div class="fhint">h — перпендикуляр, d — проекція похилої, l — похила.</div></div></div>
+<div class="note"><p>Теорема про три перпендикуляри: якщо пряма в площині перпендикулярна проекції похилої — вона перпендикулярна самій похилій.</p></div>`,
+
+angles3d:`<div class="topic-crumb">Геометрія · Стереометрія</div>
+<div class="topic-title">Кути у просторі</div>
+<div class="topic-desc">Кут між прямими, між прямою і площиною, між двома площинами.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Кут між мимобіжними прямими</div><div class="fmath">φ = кут між прямими через точку, паралельними даним</div><div class="fhint">Береться гострий кут: 0° ≤ φ ≤ 90°.</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Кут між прямою і площиною</div><div class="fmath">φ = кут між прямою і її проекцією на площину</div><div class="fhint">Якщо пряма ⊥ площині — φ = 90°. Якщо ∥ — φ = 0°.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Двогранний кут</div><div class="fmath">Кут між двома площинами = кут між перпендикулярами до ребра з однієї точки</div></div></div>`,
+
+coords3d:`<div class="topic-crumb">Геометрія</div>
+<div class="topic-title">Координати у просторі</div>
+<div class="topic-desc">Прямокутна система координат у просторі та операції з точками.</div>
+<div class="geo"><svg viewBox="0 0 200 185" width="190" height="175" xmlns="http://www.w3.org/2000/svg"><line x1="100" y1="145" x2="170" y2="80" stroke="#6C8EF5" stroke-width="2" marker-end="url(#a1)"/><line x1="100" y1="145" x2="20" y2="85" stroke="#F87171" stroke-width="2" marker-end="url(#a2)"/><line x1="100" y1="145" x2="100" y2="20" stroke="#34D399" stroke-width="2" marker-end="url(#a3)"/><defs><marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6C8EF5"/></marker><marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#F87171"/></marker><marker id="a3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34D399"/></marker></defs><text x="174" y="78" font-size="13" fill="#6C8EF5" font-weight="600">x</text><text x="8" y="84" font-size="13" fill="#F87171" font-weight="600">y</text><text x="103" y="17" font-size="13" fill="#34D399" font-weight="600">z</text><text x="95" y="158" font-size="11" fill="#5A6478">O</text><circle cx="148" cy="68" r="5" fill="#6C8EF5" opacity=".8"/><text x="154" y="65" font-size="11" fill="#8B95A8">A(x;y;z)</text></svg></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Відстань між точками</div><div class="fmath">|AB| = √((xB−xA)² + (yB−yA)² + (zB−zA)²)</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Середина відрізка</div><div class="fmath">M = ((xA+xB)/2 ; (yA+yB)/2 ; (zA+zB)/2)</div></div></div>`,
+
+vectors3d:`<div class="topic-crumb">Геометрія</div>
+<div class="topic-title">Вектори у просторі</div>
+<div class="topic-desc">Вектор — направлений відрізок. Має довжину (модуль) і напрямок.</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Координати вектора</div><div class="fmath">a⃗ = (x₂−x₁ ; y₂−y₁ ; z₂−z₁)</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Модуль вектора</div><div class="fmath">|a⃗| = √(aₓ² + aᵧ² + aᵤ²)</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Скалярний добуток</div><div class="fmath">a⃗ · b⃗ = aₓ·bₓ + aᵧ·bᵧ + aᵤ·bᵤ</div></div></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Кут між векторами</div><div class="fmath">cos φ = (a⃗ · b⃗) / (|a⃗| · |b⃗|)</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Перпендикулярність</div><div class="fmath">a⃗ ⊥ b⃗  ⟺  a⃗ · b⃗ = 0</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Дії з векторами</div><div class="fmath">a⃗ + b⃗ = (aₓ+bₓ ; aᵧ+bᵧ ; aᵤ+bᵤ)
+k·a⃗ = (k·aₓ ; k·aᵧ ; k·aᵤ)</div></div></div>`,
+
+prism:`<div class="topic-crumb">Геометрія · Многогранники</div>
+<div class="topic-title">Призма</div>
+<div class="topic-desc">Многогранник з двома паралельними рівними основами та паралельними бічними ребрами.</div>
+<div class="geo"><svg viewBox="0 0 260 180" width="240" height="165" xmlns="http://www.w3.org/2000/svg"><polygon points="55,150 155,150 195,105 95,105" fill="rgba(108,142,245,.12)" stroke="#6C8EF5" stroke-width="1.5"/><polygon points="55,150 95,105 95,42 55,87" fill="rgba(108,142,245,.08)" stroke="#6C8EF5" stroke-width="1.5"/><polygon points="95,105 195,105 195,42 95,42" fill="rgba(108,142,245,.15)" stroke="#6C8EF5" stroke-width="1.5"/><polygon points="55,87 95,42 195,42 155,87" fill="rgba(139,92,246,.2)" stroke="#8B5CF6" stroke-width="1.5"/><line x1="55" y1="87" x2="155" y2="87" stroke="#6C8EF5" stroke-width="1" stroke-dasharray="5,3"/><line x1="55" y1="87" x2="55" y2="150" stroke="#6C8EF5" stroke-width="1.5"/><line x1="155" y1="87" x2="155" y2="150" stroke="#6C8EF5" stroke-width="1.5"/><line x1="168" y1="105" x2="168" y2="150" stroke="#F87171" stroke-width="2"/><text x="172" y="132" font-size="14" fill="#F87171" font-weight="600">H</text></svg></div>
+<div class="sec-title">Формули</div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Бічна поверхня</div><div class="fmath">S_б = P_осн · H</div><div class="fhint">P_осн — периметр основи, H — висота.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Повна поверхня</div><div class="fmath">S_п = S_б + 2·S_осн</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Об'єм</div><div class="fmath">V = S_осн · H</div></div></div>`,
+
+parallelepiped:`<div class="topic-crumb">Геометрія · Многогранники</div>
+<div class="topic-title">Паралелепіпед</div>
+<div class="topic-desc">Призма з основою у вигляді паралелограма. 8 вершин, 12 ребер, 6 граней.</div>
+<div class="geo"><svg viewBox="0 0 260 175" width="240" height="160" xmlns="http://www.w3.org/2000/svg"><polygon points="45,148 145,148 185,108 85,108" fill="rgba(108,142,245,.1)" stroke="#6C8EF5" stroke-width="1.5"/><line x1="45" y1="148" x2="45" y2="48" stroke="#6C8EF5" stroke-width="1.5"/><line x1="145" y1="148" x2="145" y2="48" stroke="#6C8EF5" stroke-width="1.5"/><line x1="185" y1="108" x2="185" y2="8" stroke="#6C8EF5" stroke-width="1.5"/><polygon points="45,48 145,48 185,8 85,8" fill="rgba(139,92,246,.18)" stroke="#8B5CF6" stroke-width="1.5"/><line x1="85" y1="108" x2="85" y2="8" stroke="#6C8EF5" stroke-width="1" stroke-dasharray="4,3"/><line x1="45" y1="48" x2="85" y2="8" stroke="#6C8EF5" stroke-width="1" stroke-dasharray="4,3"/><line x1="45" y1="148" x2="85" y2="108" stroke="#6C8EF5" stroke-width="1" stroke-dasharray="4,3"/><line x1="45" y1="148" x2="185" y2="8" stroke="#F87171" stroke-width="1.5" stroke-dasharray="3,3"/><text x="110" y="90" font-size="14" fill="#F87171" font-weight="600">d</text></svg></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Об'єм</div><div class="fmath">V = a · b · c</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Повна поверхня</div><div class="fmath">S = 2(ab + bc + ac)</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Діагональ</div><div class="fmath">d = √(a² + b² + c²)</div></div></div>`,
+
+pyramid:`<div class="topic-crumb">Геометрія · Многогранники</div>
+<div class="topic-title">Піраміда</div>
+<div class="topic-desc">Многогранник з основою-многокутником і трикутними гранями, що сходяться у вершині S.</div>
+<div class="geo"><svg viewBox="0 0 260 205" width="240" height="190" xmlns="http://www.w3.org/2000/svg"><polygon points="130,22 48,172 212,172" fill="rgba(245,200,66,.1)" stroke="#F5C842" stroke-width="1.5"/><line x1="130" y1="22" x2="48" y2="172" stroke="#D97706" stroke-width="1.5"/><line x1="130" y1="22" x2="212" y2="172" stroke="#D97706" stroke-width="1.5"/><line x1="130" y1="22" x2="130" y2="172" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5,3"/><line x1="48" y1="172" x2="212" y2="172" stroke="#D97706" stroke-width="2"/><circle cx="130" cy="22" r="4" fill="#F5C842"/><text x="135" y="20" font-size="13" fill="#F5C842" font-weight="600">S</text><text x="134" y="107" font-size="14" fill="#F87171">H</text><text x="60" y="103" font-size="14" fill="#D97706">l</text></svg></div>
+<div class="sec-title">Формули</div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Об'єм піраміди</div><div class="fmath">V = (1/3) · S_осн · H</div></div></div>
+<div class="fblock"><div class="fbar accent"></div><div class="fbody"><div class="flabel">Бічна поверхня правильної піраміди</div><div class="fmath">S_б = (1/2) · P_осн · a</div><div class="fhint">a — апофема (висота бічної грані).</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Апофема правильної піраміди</div><div class="fmath">a = √(H² + r²)</div><div class="fhint">r — радіус вписаного кола основи.</div></div></div>
+<div class="note gold"><p>У правильної піраміди основа — правильний многокутник, вершина проектується в центр основи. Всі бічні ребра рівні.</p></div>`,
+
+cylinder:`<div class="topic-crumb">Геометрія · Тіла обертання</div>
+<div class="topic-title">Циліндр</div>
+<div class="topic-desc">Тіло обертання, утворене обертанням прямокутника навколо його сторони.</div>
+<div class="geo"><svg viewBox="0 0 200 205" width="185" height="195" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="52" rx="60" ry="18" fill="rgba(52,211,153,.12)" stroke="#34D399" stroke-width="1.5"/><rect x="40" y="52" width="120" height="110" fill="rgba(52,211,153,.06)" stroke="none"/><ellipse cx="100" cy="162" rx="60" ry="18" fill="rgba(52,211,153,.18)" stroke="#34D399" stroke-width="1.5"/><line x1="40" y1="52" x2="40" y2="162" stroke="#34D399" stroke-width="1.5"/><line x1="160" y1="52" x2="160" y2="162" stroke="#34D399" stroke-width="1.5"/><line x1="100" y1="52" x2="100" y2="162" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5,3"/><line x1="100" y1="52" x2="160" y2="52" stroke="#F87171" stroke-width="2"/><text x="126" y="46" font-size="14" fill="#F87171" font-weight="600">R</text><text x="104" y="112" font-size="14" fill="#F87171">H</text></svg></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Бічна поверхня</div><div class="fmath">S_б = 2πRH</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Повна поверхня</div><div class="fmath">S_п = 2πR(R + H)</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Об'єм</div><div class="fmath">V = πR²H</div></div></div>`,
+
+cone:`<div class="topic-crumb">Геометрія · Тіла обертання</div>
+<div class="topic-title">Конус</div>
+<div class="topic-desc">Тіло обертання, утворене обертанням прямокутного трикутника навколо катета.</div>
+<div class="geo"><svg viewBox="0 0 200 215" width="185" height="200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="170" rx="66" ry="20" fill="rgba(248,113,113,.12)" stroke="#F87171" stroke-width="1.5"/><line x1="34" y1="170" x2="100" y2="30" stroke="#A32D2D" stroke-width="1.5"/><line x1="166" y1="170" x2="100" y2="30" stroke="#A32D2D" stroke-width="1.5"/><line x1="100" y1="30" x2="100" y2="170" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5,3"/><line x1="100" y1="170" x2="166" y2="170" stroke="#F87171" stroke-width="2"/><circle cx="100" cy="30" r="4" fill="#F87171"/><text x="130" y="168" font-size="14" fill="#F87171" font-weight="600">R</text><text x="104" y="112" font-size="14" fill="#F87171">H</text><text x="56" y="104" font-size="14" fill="#A32D2D">l</text></svg></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Апофема (твірна)</div><div class="fmath">l = √(H² + R²)</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Бічна поверхня</div><div class="fmath">S_б = πRl</div></div></div>
+<div class="fblock"><div class="fbar coral"></div><div class="fbody"><div class="flabel">Повна поверхня</div><div class="fmath">S_п = πR(R + l)</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Об'єм</div><div class="fmath">V = (1/3)πR²H</div></div></div>`,
+
+sphere:`<div class="topic-crumb">Геометрія · Тіла обертання</div>
+<div class="topic-title">Куля та сфера</div>
+<div class="topic-desc">Сфера — поверхня всіх точок, рівновіддалених від центра. Куля — тіло, обмежене сферою.</div>
+<div class="geo"><svg viewBox="0 0 200 200" width="185" height="185" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="76" fill="rgba(167,139,250,.1)" stroke="#A78BFA" stroke-width="1.5"/><ellipse cx="100" cy="100" rx="76" ry="22" fill="none" stroke="#A78BFA" stroke-width="1" stroke-dasharray="5,4"/><line x1="100" y1="100" x2="176" y2="100" stroke="#F87171" stroke-width="2"/><circle cx="100" cy="100" r="4" fill="#A78BFA"/><text x="133" y="94" font-size="14" fill="#F87171" font-weight="600">R</text><text x="83" y="97" font-size="12" fill="#8B95A8">O</text></svg></div>
+<div class="fblock"><div class="fbar violet"></div><div class="fbody"><div class="flabel">Площа поверхні сфери</div><div class="fmath">S = 4πR²</div></div></div>
+<div class="fblock"><div class="fbar violet"></div><div class="fbody"><div class="flabel">Об'єм кулі</div><div class="fmath">V = (4/3)πR³</div></div></div>
+<div class="fblock"><div class="fbar gold"></div><div class="fbody"><div class="flabel">Куля, описана навколо куба</div><div class="fmath">R = (a√3)/2</div><div class="fhint">a — ребро куба.</div></div></div>
+<div class="fblock"><div class="fbar teal"></div><div class="fbody"><div class="flabel">Куля, вписана в куб</div><div class="fmath">r = a/2</div></div></div>
+<div class="note teal"><p>Переріз кулі площиною — коло. Найбільший переріз (через центр) — великий круг з радіусом R.</p></div>`
+};
+
+function nav(sec,el){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const sb=document.getElementById('sidebar');
+  const ph=document.getElementById('pg-home');
+  const pt=document.getElementById('pg-topic');
+  if(sec==='home'){sb.style.display='none';ph.style.display='block';pt.style.display='none'}
+  else{
+    sb.style.display='block';ph.style.display='none';pt.style.display='block';
+    document.getElementById('sb-algebra').style.display=sec==='algebra'?'block':'none';
+    document.getElementById('sb-geometry').style.display=sec==='geometry'?'block':'none';
+    show(sec==='algebra'?'functions':'axioms');
+  }
+}
+function nav2(sec){
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.remove('active');
+    if((sec==='algebra'&&i===1)||(sec==='geometry'&&i===2))b.classList.add('active');
+  });
+  const sb=document.getElementById('sidebar');
+  sb.style.display='block';
+  document.getElementById('pg-home').style.display='none';
+  document.getElementById('pg-topic').style.display='block';
+  document.getElementById('sb-algebra').style.display=sec==='algebra'?'block':'none';
+  document.getElementById('sb-geometry').style.display=sec==='geometry'?'block':'none';
+}
+function show(id,el){
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el)el.classList.add('active');
+  else document.querySelectorAll('.sb-item').forEach(i=>{if(i.getAttribute('onclick')&&i.getAttribute('onclick').includes("'"+id+"'"))i.classList.add('active')});
+  const pt=document.getElementById('pg-topic');
+  pt.style.display='block';
+  document.getElementById('pg-home').style.display='none';
+  pt.innerHTML=T[id]||'<p style="color:#5A6478;padding:2rem 0">Тема в розробці.</p>';
+  pt.scrollTop=0;
+}
+</script>
+</body>
+</html>
